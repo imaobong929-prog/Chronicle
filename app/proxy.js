@@ -1,37 +1,33 @@
-import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from '@/lib/supabase-config'
 
 // Next.js 16: the former `middleware` convention is now `proxy`.
-export async function proxy(request) {
-  let supabaseResponse = NextResponse.next({ request })
-  const supabase = createServerClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY,
-    {
-      cookies: {
-        getAll() { return request.cookies.getAll() },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            request.cookies.set(name, value)
-            supabaseResponse.cookies.set(name, value, options)
-          })
-        }
-      }
-    }
-  )
+//
+// This runs in Vercel's Edge runtime, where instantiating the full
+// `@supabase/ssr` server client is unreliable (it threw "Error running the
+// exported function" in production). Following Vercel's recommended pattern,
+// we only do an *optimistic* auth check here based on the presence of the
+// Supabase auth cookie. Real authentication/authorization is enforced
+// server-side in the route handlers and `dashboard/page.js` (via getUser),
+// backed by Row-Level Security — so this is purely a UX redirect.
+function hasAuthCookie(request) {
+  return request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith('sb-') && c.name.includes('-auth-token') && c.value)
+}
 
-  const { data: { user } } = await supabase.auth.getUser()
+export function proxy(request) {
+  const { pathname } = request.nextUrl
+  const authed = hasAuthCookie(request)
 
-  if (!user && request.nextUrl.pathname.startsWith('/dashboard')) {
+  if (!authed && pathname.startsWith('/dashboard')) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
-  if (user && (request.nextUrl.pathname === '/login' || request.nextUrl.pathname === '/signup')) {
+  if (authed && (pathname === '/login' || pathname === '/signup')) {
     return NextResponse.redirect(new URL('/dashboard', request.url))
   }
 
-  return supabaseResponse
+  return NextResponse.next()
 }
 
 export const config = {
