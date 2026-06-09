@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronicle</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <!-- First-run setup -->
+  <div id="setup" class="setup" style="display:none;">
+    <div class="setup__card">
+      <div class="setup__brand"><span class="logo-mark">C</span><span class="logo-text">Chronicle</span></div>
+      <h1 class="setup__title">Let's set you up.</h1>
+      <p class="setup__lead">Chronicle quietly captures your wins and decisions as you work. A few details make your record yours.</p>
+
+      <label class="field-label" for="suName">What's your name?</label>
+      <input id="suName" class="field" type="text" placeholder="Jordan Rivera" autocomplete="off" />
+
+      <label class="field-label" for="suRole">What's your role?</label>
+      <input id="suRole" class="field" type="text" placeholder="Senior Product Designer" autocomplete="off" />
+
+      <label class="field-label" for="suKey">Anthropic API key</label>
+      <input id="suKey" class="field" type="password" placeholder="sk-ant-…" autocomplete="off" />
+      <a class="field-help" href="https://console.anthropic.com" target="_blank" rel="noopener">Get one at console.anthropic.com →</a>
+
+      <button id="suStart" class="btn btn--primary btn--block">Get started</button>
+      <p class="setup__note">Your key is stored locally. Never shared.</p>
+    </div>
+  </div>
+
+  <!-- App shell -->
+  <div id="app" class="app" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar__brand"><span class="logo-mark">C</span><span class="logo-text">Chronicle</span><span class="brand-dot"></span></div>
+      <nav class="nav">
+        <button class="nav__item is-active" data-view="timeline">Timeline</button>
+        <button class="nav__item" data-view="project">By project</button>
+        <button class="nav__item" data-view="brag">Brag file</button>
+      </nav>
+      <div class="sidebar__divider"></div>
+      <div class="sidebar__foot">
+        <div class="sidebar__total" id="totalCount">0</div>
+        <div class="sidebar__total-label">total captured</div>
+        <button id="editProfile" class="sidebar__profile">Edit profile</button>
+      </div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+
+  <input id="imgInput" type="file" accept="image/*" style="display:none;" />
+  <div id="toast" class="toast"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

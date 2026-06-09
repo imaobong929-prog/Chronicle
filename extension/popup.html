@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronicle</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr__brand">
+      <span class="brand-name">Chronicle</span>
+      <span class="brand-dot"></span>
+    </div>
+    <div class="hdr__status">
+      <span class="status-dot"></span>
+      <span class="status-text">Active · listening</span>
+    </div>
+  </header>
+
+  <section class="stat">
+    <div class="stat__num" id="todayCount">0</div>
+    <div class="stat__label">captured today</div>
+  </section>
+
+  <section class="quicklog">
+    <div class="quicklog__head">
+      <span>Quick log</span>
+      <button id="voiceBtn" class="voice" type="button" title="Record">
+        <span class="voice__dot"></span>
+        <span class="voice__label">Record</span>
+      </button>
+    </div>
+    <textarea id="entryText" class="entry" rows="3" placeholder="Log a win, a decision, a moment…"></textarea>
+    <select id="projectSelect" class="project">
+      <option value="">No project</option>
+      <option value="__add__">Add project…</option>
+    </select>
+    <input id="newProject" class="newproject" type="text" placeholder="New project name" style="display:none;" />
+    <button id="addBtn" class="add" type="button">Add to Chronicle</button>
+    <div id="msg" class="msg" aria-live="polite"></div>
+  </section>
+
+  <section class="last">
+    <div class="last__head">Last captured</div>
+    <div id="lastEntry" class="last__card last__card--empty">Nothing captured yet.</div>
+  </section>
+
+  <section class="connect">
+    <div class="connect__head">Connection</div>
+
+    <div id="connConnected" class="connect__row" style="display:none;">
+      <span class="connect__ok">Connected to Chronicle ✓</span>
+      <a id="disconnectLink" class="connect__link" href="#">Disconnect</a>
+    </div>
+
+    <div id="connDisconnected" class="connect__form" style="display:none;">
+      <input id="tokenInput" class="connect__input" type="text" placeholder="Paste your Chronicle token" />
+      <button id="connectBtn" class="connect__btn" type="button">Connect</button>
+    </div>
+
+    <input id="apiUrlInput" class="connect__input connect__url" type="text" placeholder="API URL" />
+    <div id="connMsg" class="msg" aria-live="polite"></div>
+  </section>
+
+  <footer class="ftr">
+    <button id="reviewBtn" class="review" type="button">Review today's captures →</button>
+    <span id="dateLabel" class="ftr__date"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

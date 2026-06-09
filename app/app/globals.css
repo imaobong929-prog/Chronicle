@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  /* The single product accent — purple. */
+  --color-accent: #7604F1;
+  --color-accent-soft: #FAFAFF;
+  --color-accent-border: #E8D5FF;
+  --font-serif: Georgia, 'Times New Roman', serif;
+}
+
+html, body {
+  background: #fafaf9; /* stone-50 */
+  color: #1c1917;      /* stone-900 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Timeline rail — purple at top fading to stone at the bottom. */
+.timeline-rail {
+  background: linear-gradient(to bottom, #7604F1 0%, #d6d3d1 60%, #e7e5e4 100%);
+}
